@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>土井 龍 | システム開発の請負・受託開発</title>
+  <meta name="description" content="Webアプリ・スマホアプリ・業務システムの請負開発。新規立ち上げから既存システムの改善、AI機能の組み込みまで対応。ご相談・概算見積りは無料です。" />
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Hiragino Kaku Gothic ProN', 'Meiryo', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          colors: {
+            ink: '#0a0a0a',
+            panel: '#111111',
+          },
+          keyframes: {
+            'fade-up': {
+              '0%': { opacity: '0', transform: 'translateY(16px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+          animation: {
+            'fade-up': 'fade-up 0.7s cubic-bezier(0.21, 0.6, 0.35, 1) both',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Apply theme before paint (avoid flash) -->
+  <script>
+    (function () {
+      var stored = localStorage.getItem('theme');
+      if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <!-- Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    body { -webkit-font-smoothing: antialiased; }
+
+    /* Vercel-style subtle radial glow background */
+    .hero-bg {
+      background:
+        radial-gradient(60% 50% at 50% 0%, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0) 70%),
+        #ffffff;
+    }
+    .dark .hero-bg {
+      background:
+        radial-gradient(60% 50% at 50% 0%, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 70%),
+        #0a0a0a;
+    }
+
+    /* Faint grid lines */
+    .grid-lines {
+      background-image:
+        linear-gradient(to right, rgba(0,0,0,0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0,0,0,0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(70% 60% at 50% 0%, #000 30%, transparent 100%);
+    }
+    .dark .grid-lines {
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+    }
+
+    /* Gradient headline text */
+    .text-shimmer {
+      background: linear-gradient(90deg, #111 20%, #999 50%, #111 80%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .dark .text-shimmer {
+      background: linear-gradient(90deg, #fff 20%, #999 50%, #fff 80%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Brand icons: official colors, unmodified. Dark-mode white variants are
+       used only for monochrome-brand marks (Next.js / Express / GitHub),
+       which the respective brands provide officially for dark backgrounds. */
+    .ti-img { height: 15px; width: 15px; flex: none; object-fit: contain; }
+  </style>
+</head>
+
+<body class="bg-white text-neutral-700 dark:bg-ink dark:text-neutral-200 font-sans antialiased selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-black transition-colors">
+
+  <!-- ===== Header / Nav ===== -->
+  <header class="fixed top-0 inset-x-0 z-50 border-b border-neutral-200 dark:border-white/10 bg-white/70 dark:bg-ink/70 backdrop-blur-xl">
+    <div class="mx-auto max-w-6xl px-5 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2 font-semibold text-neutral-900 dark:text-white tracking-tight">
+        <img src="avatar.jpg" alt="土井 龍" class="w-7 h-7 rounded-full object-cover" />
+        <span>土井 龍</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-neutral-500 dark:text-neutral-400">
+        <a href="#works" class="hover:text-neutral-900 dark:hover:text-white transition-colors">開発実績</a>
+        <a href="#services" class="hover:text-neutral-900 dark:hover:text-white transition-colors">対応内容</a>
+        <a href="#pricing" class="hover:text-neutral-900 dark:hover:text-white transition-colors">参考価格</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <!-- Theme toggle -->
+        <button id="theme-toggle" aria-label="テーマ切り替え"
+                class="grid place-items-center w-9 h-9 rounded-full border border-neutral-200 dark:border-white/15 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/10 transition-colors">
+          <!-- moon (shown in light mode) -->
+          <svg class="w-[18px] h-[18px] block dark:hidden" viewBox="0 0 24 24" fill="none"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <!-- sun (shown in dark mode) -->
+          <svg class="w-[18px] h-[18px] hidden dark:block" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <a href="#contact"
+           class="inline-flex items-center gap-1.5 rounded-full bg-neutral-900 text-white dark:bg-white dark:text-black px-4 py-2 text-sm font-medium hover:bg-neutral-700 dark:hover:bg-neutral-200 transition-colors">
+          相談する
+          <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none"><path d="M5 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section id="top" class="relative hero-bg overflow-hidden pt-32 pb-24 sm:pt-44 sm:pb-32">
+    <div class="absolute inset-0 grid-lines pointer-events-none"></div>
+    <div class="relative mx-auto max-w-4xl px-5 text-center">
+      <div class="animate-fade-up inline-flex items-center gap-2 rounded-full border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-white/5 px-3.5 py-1.5 text-xs text-neutral-600 dark:text-neutral-300 mb-8">
+        <span class="relative flex h-2 w-2">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+        </span>
+        ご相談受付中
+      </div>
+
+      <h1 class="animate-fade-up text-4xl sm:text-6xl font-extrabold tracking-tight text-neutral-900 dark:text-white leading-[1.15] text-balance">
+        <span class="inline-block">Webアプリ・スマホアプリの</span><span class="inline-block">開発を請け負います！</span>
+      </h1>
+
+      <p class="animate-fade-up mt-6 text-base sm:text-lg text-neutral-500 dark:text-neutral-400 max-w-2xl mx-auto leading-relaxed text-pretty [word-break:auto-phrase]">
+        <span class="inline-block">新規開発から既存システムの改善・AI活用まで幅広く対応。</span>
+        <span class="inline-block">構想段階でも歓迎です！お気軽にご相談ください。</span>
+      </p>
+
+      <div class="animate-fade-up mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a href="#contact"
+           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-neutral-900 text-white dark:bg-white dark:text-black px-6 py-3 text-sm font-semibold hover:bg-neutral-700 dark:hover:bg-neutral-200 transition-colors">
+          無料で相談する
+          <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M5 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#works"
+           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-neutral-200 dark:border-white/15 bg-white dark:bg-white/5 px-6 py-3 text-sm font-semibold text-neutral-900 dark:text-white hover:bg-neutral-50 dark:hover:bg-white/10 transition-colors">
+          開発実績を見る
+        </a>
+      </div>
+
+      <p class="animate-fade-up mt-6 text-xs text-neutral-400 dark:text-neutral-500">ご相談・概算見積りは無料です</p>
+    </div>
+  </section>
+
+  <!-- ===== Works ===== -->
+  <section id="works" class="mx-auto max-w-6xl px-5 py-24 sm:py-32">
+    <div class="max-w-2xl">
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">開発実績</h2>
+      <p class="mt-4 text-neutral-500 dark:text-neutral-400 leading-relaxed text-pretty [word-break:auto-phrase]">
+        <span class="inline-block">掲載分は私が運営する学習塾事業向けが中心です。</span><span class="inline-block">他社案件は機密保持のため非掲載ですが、お問い合わせ時に可能な範囲でご紹介します。</span>
+      </p>
+    </div>
+
+    <div class="mt-12 space-y-5">
+      <div class="rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-panel p-6 sm:p-8 shadow-sm">
+        <div class="grid gap-6 sm:grid-cols-3 sm:items-center">
+          <div class="sm:col-span-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex rounded-md bg-neutral-100 dark:bg-white/5 border border-neutral-200 dark:border-white/10 px-2.5 py-1 text-xs text-neutral-600 dark:text-neutral-300">AI活用 / 業務自動化</span>
+              <span class="inline-flex rounded-md bg-neutral-100 dark:bg-white/5 border border-neutral-200 dark:border-white/10 px-2.5 py-1 text-xs text-neutral-600 dark:text-neutral-300">デスクトップアプリ</span>
+            </div>
+            <h3 class="mt-4 text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">テロピタ</h3>
+            <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">
+              YouTube向け動画編集を自動化するデスクトップアプリ。無音カット・クロマキー合成から、音声認識（ASR）＋LLMによる字幕生成までを自動処理。動画編集者への外注を不要にし、編集コストを大幅に削減しました。
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs text-neutral-500">
+              <span class="inline-flex items-center gap-1 rounded border border-neutral-200 dark:border-white/10 px-2 py-0.5"><img src="https://cdn.simpleicons.org/electron" alt="" class="ti-img" loading="lazy" />Electron</span>
+              <span class="inline-flex items-center gap-1 rounded border border-neutral-200 dark:border-white/10 px-2 py-0.5"><img src="https://cdn.simpleicons.org/typescript" alt="" class="ti-img" loading="lazy" />TypeScript</span>
+              <span class="inline-flex items-center gap-1 rounded border border-neutral-200 dark:border-white/10 px-2 py-0.5"><svg class="h-[14px] w-[14px] shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.3 2.8 1.4 5.2 3.3 7.1S19.2 11.7 22 12c-2.8.3-5.2 1.4-7.1 3.3S12.3 19.2 12 22c-.3-2.8-1.4-5.2-3.3-7.1S4.8 12.3 2 12c2.8-.3 5.2-1.4 7.1-3.3S11.7 4.8 12 2z"/></svg>OpenAI API</span>
+              <span class="inline-flex items-center gap-1 rounded border border-neutral-200 dark:border-white/10 px-2 py-0.5"><img src="https://cdn.simpleicons.org/sqlite/003B57" alt="" class="ti-img dark:hidden" loading="lazy" /><img src="https://cdn.simpleicons.org/sqlite/ffffff" alt="" class="ti-img hidden dark:block" loading="lazy" />SQLite</span>
+              <span class="inline-flex items-center gap-1 rounded border border-neutral-200 dark:border-white/10 px-2 py-0.5"><img src="https://cdn.simpleicons.org/swift" alt="" class="ti-img" loading="lazy" />Swift</span>
+            </div>
+            <div class="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
+              <span class="text-neutral-400 dark:text-neutral-500">予算目安</span>
+              <span class="font-semibold text-neutral-900 dark:text-white">約300万円</span>
+              <span class="text-xs text-neutral-400 dark:text-neutral-500">初期費用 ＋ 25人日</span>
+            </div>
+          </div>
+          <div class="rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/5 p-5 text-center">
+            <div class="text-xs text-neutral-500 dark:text-neutral-400">月間コスト削減</div>
+            <div class="mt-1 text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-white"><span class="text-lg font-medium text-neutral-500 dark:text-neutral-400 mr-0.5">約</span>50<span class="text-lg font-medium text-neutral-500 dark:text-neutral-400 ml-0.5">万円</span></div>
+            <div class="mt-1.5 text-xs text-emerald-600 dark:text-emerald-400">動画編集の外注費を削減</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- medpro -->
+      <a href="https://medpro.jp/" target="_blank" rel="noopener" class="group block rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-panel p-6 sm:p-8 shadow-sm transition-all hover:border-neutral-300 dark:hover:border-white/25 hover:shadow-md">
+        <div class="grid gap-6 sm:grid-cols-3 sm:items-center">
+          <div class="sm:col-span-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex rounded-md bg-neutral-100 dark:bg-white/5 border border-neutral-200 dark:border-white/10 px-2.5 py-1 text-xs text-neutral-600 dark:text-neutral-300">Webアプリ / ポータルサイト</span>
+              <span class="inline-flex rounded-md bg-neutral-100 dark:bg-white/5 border border-neutral-200 dark:border-white/10 px-2.5 py-1 text-xs text-neutral-600 dark:text-neutral-300">集客・SEO</span>
+            </div>
+            <h3 class="mt-4 flex items-center gap-2 text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">
+              医学部受験のプロ（Web）
+              <svg class="w-4 h-4 shrink-0 text-neutral-300 dark:text-neutral-600 group-hover:text-neutral-900 dark:group-hover:text-white transition-colors" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </h3>
+            <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">
+              医学部受験予備校の集客ポータルサイト。日本最大級の医学部受験情報サイトとして予備校検索・合格体験記・受験情報を提供。SSR・サイトマップ・OGPなどSEO設計を徹底し、集客を最大化しました。
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs text-neutral-500">
+              <span class="inline-flex items-center gap-1 rounded border border-neutral-200 dark:border-white/10 px-2 py-0.5"><img src="https://cdn.simpleicons.org/nuxt" alt="" class="ti-img" loading="lazy" />Nuxt</span>
+              <span class="inline-flex items-center gap-1 rounded border border-neutral-200 dark:border-white/10 px-2 py-0.5"><img src="https://cdn.simpleicons.org/vuedotjs" alt="" class="ti-img" loading="lazy" />Vue</span>
+              <span class="inline-flex items-center gap-1 rounded border border-neutral-200 dark:border-white/10 px-2 py-0.5"><img src="https://cdn.simpleicons.org/typescript" alt="" class="ti-img" loading="lazy" />TypeScript</span>
+              <span class="inline-flex items-center gap-1 rounded border border-neutral-200 dark:border-white/10 px-2 py-0.5"><img src="https://cdn.simpleicons.org/laravel" alt="" class="ti-img" loading="lazy" />Laravel</span>
+              <span class="inline-flex items-center gap-1 rounded border border-neutral-200 dark:border-white/10 px-2 py-0.5"><img src="https://cdn.simpleicons.org/mysql" alt="" class="ti-img" loading="lazy" />MySQL</span>
+            </div>
+            <div class="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
+              <span class="text-neutral-400 dark:text-neutral-500">予算目安</span>
+              <span class="font-semibold text-neutral-900 dark:text-white">約200万円</span>
+              <span class="text-xs text-neutral-400 dark:text-neutral-500">初期費用 ＋ 15人日</span>
+            </div>
+          </div>
+          <div class="rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/5 p-5 text-center">
+            <div class="text-xs text-neutral-500 dark:text-neutral-400">年間売上インパクト</div>
+            <div class="mt-1 text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-white">2,000<span class="text-lg font-medium text-neutral-500 dark:text-neutral-400 ml-0.5">万円+</span></div>
+            <div class="mt-1.5 text-xs text-emerald-600 dark:text-emerald-400">集客ポータルによる貢献</div>
+          </div>
+        </div>
+      </a>
+
+      <!-- medpro app (iOS / Android) -->
+      <a href="https://apps.apple.com/jp/app/%E5%8C%BB%E5%AD%A6%E9%83%A8%E5%8F%97%E9%A8%93%E3%81%AE%E3%83%97%E3%83%AD/id6505068255" target="_blank" rel="noopener" class="group block rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-panel p-6 sm:p-8 shadow-sm transition-all hover:border-neutral-300 dark:hover:border-white/25 hover:shadow-md">
+        <div class="grid gap-6 sm:grid-cols-3 sm:items-center">
+          <div class="sm:col-span-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex rounded-md bg-neutral-100 dark:bg-white/5 border border-neutral-200 dark:border-white/10 px-2.5 py-1 text-xs text-neutral-600 dark:text-neutral-300">スマホアプリ</span>
+              <span class="inline-flex rounded-md bg-neutral-100 dark:bg-white/5 border border-neutral-200 dark:border-white/10 px-2.5 py-1 text-xs text-neutral-600 dark:text-neutral-300">iOS / Android</span>
+            </div>
+            <h3 class="mt-4 flex items-center gap-2 text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">
+              医学部受験のプロ（アプリ）
+              <svg class="w-4 h-4 shrink-0 text-neutral-300 dark:text-neutral-600 group-hover:text-neutral-900 dark:group-hover:text-white transition-colors" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </h3>
+            <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">
+              「医学部受験のプロ」のiOS / Androidアプリ版。予備校検索や合格体験記、受験情報をモバイルから手軽に閲覧できるネイティブアプリとして新規開発しました。
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs text-neutral-500">
+              <span class="inline-flex items-center gap-1 rounded border border-neutral-200 dark:border-white/10 px-2 py-0.5"><img src="https://cdn.simpleicons.org/flutter" alt="" class="ti-img" loading="lazy" />Flutter</span>
+              <span class="inline-flex items-center gap-1 rounded border border-neutral-200 dark:border-white/10 px-2 py-0.5"><img src="https://cdn.simpleicons.org/dart" alt="" class="ti-img" loading="lazy" />Dart</span>
+            </div>
+            <div class="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
+              <span class="text-neutral-400 dark:text-neutral-500">予算目安</span>
+              <span class="font-semibold text-neutral-900 dark:text-white">約150万円</span>
+              <span class="text-xs text-neutral-400 dark:text-neutral-500">初期費用 ＋ 10人日</span>
+            </div>
+          </div>
+          <div class="rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/5 p-5 text-center">
+            <div class="text-xs text-neutral-500 dark:text-neutral-400">総ダウンロード数</div>
+            <div class="mt-1 text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-white">3,000<span class="text-lg font-medium text-neutral-500 dark:text-neutral-400 ml-0.5">+</span></div>
+            <div class="mt-1.5 text-xs text-emerald-600 dark:text-emerald-400">App Store / Google Play 公開中</div>
+          </div>
+        </div>
+      </a>
+
+      <!-- tate-prompter -->
+      <a href="https://apps.apple.com/jp/app/%E7%B8%A6%E6%9B%B8%E3%81%8D%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%82%BF%E3%83%BC/id6767781081" target="_blank" rel="noopener" class="group block rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-panel p-6 sm:p-8 shadow-sm transition-all hover:border-neutral-300 dark:hover:border-white/25 hover:shadow-md">
+        <div class="grid gap-6 sm:grid-cols-3 sm:items-center">
+          <div class="sm:col-span-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex rounded-md bg-neutral-100 dark:bg-white/5 border border-neutral-200 dark:border-white/10 px-2.5 py-1 text-xs text-neutral-600 dark:text-neutral-300">スマホアプリ</span>
+            </div>
+            <h3 class="mt-4 flex items-center gap-2 text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">
+              縦書きプロンプター
+              <svg class="w-4 h-4 shrink-0 text-neutral-300 dark:text-neutral-600 group-hover:text-neutral-900 dark:group-hover:text-white transition-colors" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </h3>
+            <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">
+              YouTube撮影向けの縦書き対応プロンプターアプリ。目線が動きにくい見やすいUIと、手元で操作できるリモコン機能が特徴。社内の撮影用に開発したものを一般公開し、継続的にダウンロードされています。
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs text-neutral-500">
+              <span class="inline-flex items-center gap-1 rounded border border-neutral-200 dark:border-white/10 px-2 py-0.5"><img src="https://cdn.simpleicons.org/react" alt="" class="ti-img" loading="lazy" />React Native</span>
+              <span class="inline-flex items-center gap-1 rounded border border-neutral-200 dark:border-white/10 px-2 py-0.5"><img src="https://cdn.simpleicons.org/expo/1C2024" alt="" class="ti-img dark:hidden" loading="lazy" /><img src="https://cdn.simpleicons.org/expo/ffffff" alt="" class="ti-img hidden dark:block" loading="lazy" />Expo</span>
+              <span class="inline-flex items-center gap-1 rounded border border-neutral-200 dark:border-white/10 px-2 py-0.5"><img src="https://cdn.simpleicons.org/typescript" alt="" class="ti-img" loading="lazy" />TypeScript</span>
+              <span class="inline-flex items-center gap-1 rounded border border-neutral-200 dark:border-white/10 px-2 py-0.5"><img src="https://cdn.simpleicons.org/sqlite/003B57" alt="" class="ti-img dark:hidden" loading="lazy" /><img src="https://cdn.simpleicons.org/sqlite/ffffff" alt="" class="ti-img hidden dark:block" loading="lazy" />SQLite</span>
+            </div>
+            <div class="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
+              <span class="text-neutral-400 dark:text-neutral-500">予算目安</span>
+              <span class="font-semibold text-neutral-900 dark:text-white">約120万円</span>
+              <span class="text-xs text-neutral-400 dark:text-neutral-500">初期費用 ＋ 7人日</span>
+            </div>
+          </div>
+          <div class="rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/5 p-5 text-center">
+            <span class="mx-auto grid place-items-center w-10 h-10 rounded-xl bg-neutral-100 dark:bg-white/10 text-neutral-900 dark:text-white"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><rect x="7" y="2.5" width="10" height="19" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            <div class="mt-3 text-sm font-medium text-neutral-900 dark:text-white">App Store 公開中</div>
+            <div class="mt-1 text-xs text-neutral-500 dark:text-neutral-400">自社開発プロダクト</div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== Services ===== -->
+  <section id="services" class="border-t border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-panel/30">
+    <div class="mx-auto max-w-6xl px-5 py-24 sm:py-32">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">対応可能な内容</h2>
+      </div>
+
+      <div class="mt-12 grid gap-px overflow-hidden rounded-2xl border border-neutral-200 dark:border-white/10 bg-neutral-200 dark:bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="bg-white dark:bg-ink p-6"><div class="text-neutral-900 dark:text-white font-medium">Webアプリ</div><p class="mt-1.5 text-sm text-neutral-500">モダンなフロントエンドとバックエンドの構築</p></div>
+        <div class="bg-white dark:bg-ink p-6"><div class="text-neutral-900 dark:text-white font-medium">iOS / Androidアプリ</div><p class="mt-1.5 text-sm text-neutral-500">クロスプラットフォームでの効率的な開発</p></div>
+        <div class="bg-white dark:bg-ink p-6"><div class="text-neutral-900 dark:text-white font-medium">SaaS</div><p class="mt-1.5 text-sm text-neutral-500">継続課金・マルチテナント対応のサービス</p></div>
+        <div class="bg-white dark:bg-ink p-6"><div class="text-neutral-900 dark:text-white font-medium">業務システム</div><p class="mt-1.5 text-sm text-neutral-500">現場の課題に合わせた業務効率化</p></div>
+        <div class="bg-white dark:bg-ink p-6"><div class="text-neutral-900 dark:text-white font-medium">AI機能組み込み</div><p class="mt-1.5 text-sm text-neutral-500">LLM・生成AIを活用した機能実装</p></div>
+        <div class="bg-white dark:bg-ink p-6"><div class="text-neutral-900 dark:text-white font-medium">既存システム改善・リプレイス</div><p class="mt-1.5 text-sm text-neutral-500">レガシーの段階的なモダナイズ</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Tech Stack ===== -->
+  <section id="stack" class="border-y border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-panel/40">
+    <div class="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">主な技術スタック</h2>
+      </div>
+
+      <div class="mt-10 grid gap-px overflow-hidden rounded-2xl border border-neutral-200 dark:border-white/10 bg-neutral-200 dark:bg-white/10 sm:grid-cols-3">
+        <!-- Frontend -->
+        <div class="bg-neutral-50 dark:bg-ink p-6 sm:p-8">
+          <div class="flex items-center gap-2 text-sm font-semibold text-neutral-900 dark:text-white">
+            <svg class="w-4 h-4 text-neutral-400 dark:text-neutral-500" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18M8 21h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            フロントエンド
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2 font-mono text-xs">
+            <span class="inline-flex items-center gap-1.5 rounded-md border border-neutral-200 dark:border-white/10 bg-white dark:bg-white/5 px-2.5 py-1 text-neutral-700 dark:text-neutral-300"><img src="https://cdn.simpleicons.org/typescript" alt="" class="ti-img" loading="lazy" />TypeScript</span>
+            <span class="inline-flex items-center gap-1.5 rounded-md border border-neutral-200 dark:border-white/10 bg-white dark:bg-white/5 px-2.5 py-1 text-neutral-700 dark:text-neutral-300"><img src="https://cdn.simpleicons.org/react" alt="" class="ti-img" loading="lazy" />React</span>
+            <span class="inline-flex items-center gap-1.5 rounded-md border border-neutral-200 dark:border-white/10 bg-white dark:bg-white/5 px-2.5 py-1 text-neutral-700 dark:text-neutral-300"><img src="https://cdn.simpleicons.org/nextdotjs/000000" alt="" class="ti-img dark:hidden" loading="lazy" /><img src="https://cdn.simpleicons.org/nextdotjs/ffffff" alt="" class="ti-img hidden dark:block" loading="lazy" />Next.js</span>
+          </div>
+        </div>
+
+        <!-- App -->
+        <div class="bg-neutral-50 dark:bg-ink p-6 sm:p-8">
+          <div class="flex items-center gap-2 text-sm font-semibold text-neutral-900 dark:text-white">
+            <svg class="w-4 h-4 text-neutral-400 dark:text-neutral-500" viewBox="0 0 24 24" fill="none"><rect x="7" y="2.5" width="10" height="19" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            アプリ
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2 font-mono text-xs">
+            <span class="inline-flex items-center gap-1.5 rounded-md border border-neutral-200 dark:border-white/10 bg-white dark:bg-white/5 px-2.5 py-1 text-neutral-700 dark:text-neutral-300"><img src="https://cdn.simpleicons.org/react" alt="" class="ti-img" loading="lazy" />React Native</span>
+            <span class="inline-flex items-center gap-1.5 rounded-md border border-neutral-200 dark:border-white/10 bg-white dark:bg-white/5 px-2.5 py-1 text-neutral-700 dark:text-neutral-300"><img src="https://cdn.simpleicons.org/flutter" alt="" class="ti-img" loading="lazy" />Flutter</span>
+            <span class="inline-flex items-center gap-1.5 rounded-md border border-neutral-200 dark:border-white/10 bg-white dark:bg-white/5 px-2.5 py-1 text-neutral-700 dark:text-neutral-300"><img src="https://cdn.simpleicons.org/electron" alt="" class="ti-img" loading="lazy" />Electron</span>
+          </div>
+        </div>
+
+        <!-- Backend -->
+        <div class="bg-neutral-50 dark:bg-ink p-6 sm:p-8">
+          <div class="flex items-center gap-2 text-sm font-semibold text-neutral-900 dark:text-white">
+            <svg class="w-4 h-4 text-neutral-400 dark:text-neutral-500" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="14" width="18" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M7 7h.01M7 17h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            バックエンド
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2 font-mono text-xs">
+            <span class="inline-flex items-center gap-1.5 rounded-md border border-neutral-200 dark:border-white/10 bg-white dark:bg-white/5 px-2.5 py-1 text-neutral-700 dark:text-neutral-300"><img src="https://cdn.simpleicons.org/laravel" alt="" class="ti-img" loading="lazy" />Laravel</span>
+            <span class="inline-flex items-center gap-1.5 rounded-md border border-neutral-200 dark:border-white/10 bg-white dark:bg-white/5 px-2.5 py-1 text-neutral-700 dark:text-neutral-300"><img src="https://cdn.simpleicons.org/nestjs" alt="" class="ti-img" loading="lazy" />NestJS</span>
+            <span class="inline-flex items-center gap-1.5 rounded-md border border-neutral-200 dark:border-white/10 bg-white dark:bg-white/5 px-2.5 py-1 text-neutral-700 dark:text-neutral-300"><img src="https://cdn.simpleicons.org/hono" alt="" class="ti-img" loading="lazy" />Hono</span>
+            <span class="inline-flex items-center gap-1.5 rounded-md border border-neutral-200 dark:border-white/10 bg-white dark:bg-white/5 px-2.5 py-1 text-neutral-700 dark:text-neutral-300"><img src="https://cdn.simpleicons.org/mysql" alt="" class="ti-img" loading="lazy" />MySQL</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Pricing ===== -->
+  <section id="pricing" class="mx-auto max-w-6xl px-5 py-24 sm:py-32">
+    <div class="max-w-2xl">
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">参考価格</h2>
+    </div>
+
+    <div class="mt-12 grid gap-5 md:grid-cols-2">
+      <!-- 初期費用 -->
+      <div class="rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-panel p-8 shadow-sm">
+        <div class="text-sm text-neutral-500 dark:text-neutral-400">初期費用</div>
+        <div class="mt-3 flex items-baseline gap-1">
+          <span class="text-4xl font-bold text-neutral-900 dark:text-white">50万円</span>
+          <span class="text-neutral-400 dark:text-neutral-500">〜</span>
+        </div>
+        <ul class="mt-6 flex flex-wrap gap-2 text-sm text-neutral-700 dark:text-neutral-300">
+          <li class="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/5 px-3 py-1.5"><svg class="w-3.5 h-3.5 text-emerald-500 shrink-0" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>ヒアリング</li>
+          <li class="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/5 px-3 py-1.5"><svg class="w-3.5 h-3.5 text-emerald-500 shrink-0" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>要件整理</li>
+          <li class="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/5 px-3 py-1.5"><svg class="w-3.5 h-3.5 text-emerald-500 shrink-0" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>技術選定</li>
+          <li class="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/5 px-3 py-1.5"><svg class="w-3.5 h-3.5 text-emerald-500 shrink-0" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>開発方針策定</li>
+          <li class="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/5 px-3 py-1.5"><svg class="w-3.5 h-3.5 text-emerald-500 shrink-0" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5L13 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>スケジュール作成</li>
+        </ul>
+      </div>
+
+      <!-- 開発費用 -->
+      <div class="relative rounded-2xl border border-neutral-300 dark:border-white/20 bg-gradient-to-b from-neutral-50 dark:from-white/[0.08] to-white dark:to-transparent p-8 shadow-sm">
+        <div class="text-sm text-neutral-500 dark:text-neutral-400">開発費用</div>
+        <div class="mt-3 flex items-baseline gap-1">
+          <span class="text-4xl font-bold text-neutral-900 dark:text-white">10万円</span>
+          <span class="text-neutral-400 dark:text-neutral-500">/ 人日 程度</span>
+        </div>
+        <p class="mt-6 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+          案件内容や要件に応じて、個別にお見積りいたします。<br />
+          ボリュームや期間に合わせて柔軟にご相談可能です。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact / CTA ===== -->
+  <section id="contact" class="relative overflow-hidden border-t border-neutral-200 dark:border-white/10">
+    <div class="absolute inset-0 grid-lines pointer-events-none opacity-60"></div>
+    <div class="relative mx-auto max-w-3xl px-5 py-24 sm:py-32 text-center">
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white leading-tight">
+        お問い合わせ
+      </h2>
+      <p class="mt-6 text-neutral-500 dark:text-neutral-400 max-w-xl mx-auto">
+        構想段階のご相談でも、お気軽にどうぞ。
+      </p>
+
+      <div class="mt-8 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 text-sm">
+        <span class="rounded-full border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/5 px-4 py-2 text-neutral-600 dark:text-neutral-300">こんなものを作れるか知りたい</span>
+        <span class="rounded-full border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/5 px-4 py-2 text-neutral-600 dark:text-neutral-300">この予算でどこまでできるか知りたい</span>
+        <span class="rounded-full border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-white/5 px-4 py-2 text-neutral-600 dark:text-neutral-300">特定の開発実績があるか知りたい</span>
+      </div>
+
+      <!-- ご相談の進め方 -->
+      <div class="mt-12">
+        <p class="text-sm font-medium text-neutral-500 dark:text-neutral-400">ご相談の進め方（いずれも無料）</p>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2 text-left">
+          <div class="rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-panel p-6 shadow-sm">
+            <div class="flex items-center gap-2.5">
+              <span class="grid place-items-center w-9 h-9 rounded-lg bg-neutral-100 dark:bg-white/5 text-neutral-900 dark:text-white">
+                <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="13" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M16 10.5l5-3v9l-5-3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              </span>
+              <h3 class="font-semibold text-neutral-900 dark:text-white">オンラインミーティング</h3>
+            </div>
+            <p class="mt-3 text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">30分〜1時間ほど直接お話しします。要件が固まっていない構想段階でも大丈夫です。</p>
+          </div>
+          <div class="rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-panel p-6 shadow-sm">
+            <div class="flex items-center gap-2.5">
+              <span class="grid place-items-center w-9 h-9 rounded-lg bg-neutral-100 dark:bg-white/5 text-neutral-900 dark:text-white">
+                <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H8.5L4 19.5V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <h3 class="font-semibold text-neutral-900 dark:text-white">ドキュメント + チャット</h3>
+            </div>
+            <p class="mt-3 text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">AIでざっくり作ったメモでもOK。チャットで相談・概算見積りに対応します。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 inline-flex flex-col items-stretch gap-3 rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-panel p-6 text-left w-full max-w-sm mx-auto shadow-sm">
+        <a href="mailto:ryudoi.work@gmail.com"
+           class="inline-flex items-center justify-center gap-2 rounded-full bg-neutral-900 text-white dark:bg-white dark:text-black px-6 py-3 text-sm font-semibold hover:bg-neutral-700 dark:hover:bg-neutral-200 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M2 4h12v8H2z" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 4.5L8 9l5.5-4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          メールで相談する
+        </a>
+        <a href="https://x.com/ryudoi1" target="_blank" rel="noopener"
+           class="inline-flex items-center justify-center gap-2 rounded-full border border-neutral-200 dark:border-white/15 bg-white dark:bg-white/5 px-6 py-3 text-sm font-semibold text-neutral-900 dark:text-white hover:bg-neutral-50 dark:hover:bg-white/10 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor"><path d="M12.6 1.5h2.3l-5 5.7 5.9 7.8h-4.6l-3.6-4.7-4.1 4.7H1.1l5.4-6.1L0.8 1.5h4.7l3.3 4.3 4-4.3zm-.8 12.1h1.3L4.6 2.8H3.2l8.6 10.8z"/></svg>
+          X (@ryudoi1)
+        </a>
+        <div class="text-center text-xs text-neutral-400 dark:text-neutral-500 mt-1">メール: ryudoi.work@gmail.com</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="border-t border-neutral-200 dark:border-white/10">
+    <div class="mx-auto max-w-6xl px-5 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2 text-sm text-neutral-500 dark:text-neutral-400">
+        <img src="avatar.jpg" alt="土井 龍" class="w-6 h-6 rounded-full object-cover" />
+        土井 龍
+      </div>
+      <div class="flex items-center gap-6 text-sm text-neutral-400 dark:text-neutral-500">
+        <a href="#works" class="hover:text-neutral-900 dark:hover:text-white transition-colors">実績</a>
+        <a href="#pricing" class="hover:text-neutral-900 dark:hover:text-white transition-colors">価格</a>
+        <a href="#contact" class="hover:text-neutral-900 dark:hover:text-white transition-colors">お問い合わせ</a>
+      </div>
+      <div class="text-xs text-neutral-400 dark:text-neutral-600">© 2026 土井 龍. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Theme toggle behavior -->
+  <script>
+    document.getElementById('theme-toggle').addEventListener('click', function () {
+      var html = document.documentElement;
+      html.classList.toggle('dark');
+      localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    });
+  </script>
+
+</body>
+</html>
